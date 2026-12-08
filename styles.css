@@ -521,3 +521,30 @@ h1 em, h2 em { color: var(--gold); font-weight: 500; }
 }
 
 .booking-form-stack[hidden] { display: none; }
+
+/* FIXED NAIL STUDIO BACKGROUND */
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.58),
+      rgba(0, 0, 0, 0.72)
+    ),
+    url("assets/Messenger_creation_C4C2C7D0-6980-4C67-96A8-8CD91A46C7D1.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
