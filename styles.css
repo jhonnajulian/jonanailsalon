@@ -548,3 +548,145 @@ body::before {
   background-repeat: no-repeat;
 }
 
+/* NAILS BY JONA - LUXURY EDITORIAL GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 24px;
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+
+.gallery-grid .gallery-item {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  background: #17130f;
+}
+
+.gallery-feature {
+  grid-column: 1 / span 7;
+  grid-row: span 14;
+}
+
+.gallery-detail-one {
+  grid-column: 8 / span 5;
+  grid-row: span 7;
+}
+
+.gallery-detail-two {
+  grid-column: 8 / span 5;
+  grid-row: span 7;
+}
+
+.gallery-wide-one {
+  grid-column: 1 / -1;
+  grid-row: span 9;
+}
+
+.gallery-detail-three {
+  grid-column: 1 / span 4;
+  grid-row: span 8;
+}
+
+.gallery-detail-four {
+  grid-column: 5 / span 4;
+  grid-row: span 8;
+}
+
+.gallery-tall {
+  grid-column: 9 / span 4;
+  grid-row: span 12;
+}
+
+.gallery-wide-two {
+  grid-column: 1 / -1;
+  grid-row: span 9;
+}
+
+.gallery-grid .gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-grid .gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-grid .gallery-item figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
+  color: #e8d3a6;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.gallery-grid .gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.65)
+  );
+  pointer-events: none;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 760px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 16px;
+    gap: 10px;
+  }
+
+  .gallery-feature {
+    grid-column: 1 / -1;
+    grid-row: span 14;
+  }
+
+  .gallery-detail-one {
+    grid-column: 1;
+    grid-row: span 10;
+  }
+
+  .gallery-detail-two {
+    grid-column: 2;
+    grid-row: span 10;
+  }
+
+  .gallery-wide-one {
+    grid-column: 1 / -1;
+    grid-row: span 10;
+  }
+
+  .gallery-detail-three {
+    grid-column: 1;
+    grid-row: span 10;
+  }
+
+  .gallery-detail-four {
+    grid-column: 2;
+    grid-row: span 10;
+  }
+
+  .gallery-tall {
+    grid-column: 1 / -1;
+    grid-row: span 12;
+  }
+
+  .gallery-wide-two {
+    grid-column: 1 / -1;
+    grid-row: span 10;
+  }
+}
+
