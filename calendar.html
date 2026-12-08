@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="Check appointment availability at Nails by Jona.">
+  <title>Appointment Calendar | Nails by Jona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="subpage-body">
+  <div class="announcement-bar"><span class="announcement-dot"></span><span>NAILS BY JONA</span><span class="announcement-divider">✦</span><span>APPOINTMENTS BY REQUEST</span></div>
+  <header class="subpage-header">
+    <a class="subpage-brand" href="index.html"><span class="brand-mark">J</span><span><strong>NAILS <em>BY</em> JONA</strong><small>BEAUTY AT YOUR FINGERTIPS</small></span></a>
+    <nav class="subpage-nav"><a href="index.html">Home</a><a href="prices.html">Prices</a><a class="subpage-nav-cta" href="booking.html">Book Now ↗</a></nav>
+  </header>
+  <main>
+    <section class="subpage-hero calendar-page-hero">
+      <p class="eyebrow">YOUR PERFECT DATE AWAITS</p>
+      <h1>Appointment <em>Calendar</em></h1>
+      <p>Find your preferred date and check the available time slots.</p>
+    </section>
+
+    <section class="calendar-page-content">
+      <div class="calendar-panel">
+        <div class="calendar-panel-top">
+          <div><span class="panel-kicker">SELECT A DATE</span><p class="calendar-helper">Sample preview schedule — choose a day marked <strong>Open</strong>.</p></div>
+          <span class="panel-mark">NBJ</span>
+        </div>
+        <div class="calendar-top calendar-top-large">
+          <button type="button" class="calendar-arrow" id="prevMonth" aria-label="Previous month">←</button>
+          <strong id="calendarMonth">Month Year</strong>
+          <button type="button" class="calendar-arrow" id="nextMonth" aria-label="Next month">→</button>
+        </div>
+        <div class="calendar-weekdays calendar-weekdays-large"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="calendar-days calendar-days-large" id="calendarDays"></div>
+        <div class="calendar-legend"><span><i class="legend-dot legend-open"></i>Open</span><span><i class="legend-dot legend-selected"></i>Selected</span><span><i class="legend-dot legend-closed"></i>Closed / Past / Full</span></div>
+      </div>
+
+      <div class="time-slots-panel">
+        <p class="eyebrow">YOUR PREFERRED TIME</p>
+        <h2>Available <em>Time Slots</em></h2>
+        <p class="selected-date-large" id="selectedDateText">Select an open date on the calendar.</p>
+        <div class="slot-message" id="slotMessage">Choose an available date to view its time slots.</div>
+        <div class="time-slot-list" id="timeSlotList"></div>
+        <div class="slot-count-card"><strong id="slotCount">0 of 4 time slots available.</strong><span>Pending and approved appointments are counted as reserved in this browser preview.</span></div>
+        <a class="button button-gold button-full" id="continueBooking" href="booking.html" aria-disabled="true">Continue to Booking <span>↗</span></a>
+      </div>
+      <p class="calendar-approval-note">All appointments are subject to Jona's approval. Availability shown here is a preview schedule until connected to a live booking database.</p>
+    </section>
+  </main>
+  <footer class="subpage-footer"><a class="footer-brand-name" href="index.html">Nails by Jona</a><span>BEAUTY AT YOUR FINGERTIPS</span><small>© <span class="year"></span> Nails by Jona. All rights reserved.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>

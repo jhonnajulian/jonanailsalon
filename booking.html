@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="Send an appointment request to Nails by Jona.">
+  <title>Appointment Request | Nails by Jona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="subpage-body">
+  <div class="announcement-bar"><span class="announcement-dot"></span><span>NAILS BY JONA</span><span class="announcement-divider">✦</span><span>APPOINTMENT REQUEST</span></div>
+  <header class="subpage-header">
+    <a class="subpage-brand" href="index.html"><span class="brand-mark">J</span><span><strong>NAILS <em>BY</em> JONA</strong><small>BEAUTY AT YOUR FINGERTIPS</small></span></a>
+    <nav class="subpage-nav"><a href="index.html">Home</a><a href="prices.html">Prices</a><a href="calendar.html">Calendar</a></nav>
+  </header>
+  <main>
+    <section class="subpage-hero booking-page-hero">
+      <p class="eyebrow">LET'S MAKE YOUR NEXT NAIL APPOINTMENT SPECIAL</p>
+      <h1>Appointment <em>Request</em></h1>
+      <p>Complete the details below to request your preferred nail appointment.</p>
+    </section>
+
+    <section class="booking-form-page">
+      <form id="bookingForm" class="booking-form-stack">
+        <section class="form-section-card">
+          <div class="form-section-heading"><span>01.</span><h2>Personal Information</h2></div>
+          <div class="form-grid">
+            <label class="form-field"><span>Full name *</span><input type="text" name="name" placeholder="Your full name" autocomplete="name" required></label>
+            <label class="form-field"><span>Email address *</span><input type="email" name="email" placeholder="Your email address" autocomplete="email" required></label>
+            <label class="form-field form-full"><span>Mobile number *</span><input type="tel" name="phone" placeholder="e.g. 09XXXXXXXXX" autocomplete="tel" required><small>Please provide an active mobile number where Jona can contact you.</small></label>
+          </div>
+        </section>
+
+        <section class="form-section-card">
+          <div class="form-section-heading"><span>02.</span><h2>Customer Address</h2></div>
+          <p class="form-section-description">Please enter your complete address, including your house number, street, barangay, city or municipality, and province.</p>
+          <label class="form-field"><span>Complete address *</span><textarea name="address" rows="3" placeholder="House number, street, subdivision, barangay, city/municipality, province..." autocomplete="street-address" required></textarea></label>
+        </section>
+
+        <section class="form-section-card">
+          <div class="form-section-heading"><span>03.</span><h2>Appointment Details</h2></div>
+          <div class="form-grid">
+            <label class="form-field"><span>Preferred appointment date *</span><select name="date" id="bookingDate" required><option value="">Select an available date</option></select></label>
+            <label class="form-field"><span>Preferred time slot *</span><select name="time" id="bookingTime" required disabled><option value="">Select your preferred time slot</option></select></label>
+          </div>
+          <p class="form-inline-note">Need to check another date? <a href="calendar.html">View the appointment calendar ↗</a></p>
+        </section>
+
+        <section class="form-section-card">
+          <div class="form-section-heading"><span>04.</span><h2>Select Your Services</h2></div>
+          <p class="form-section-description">You may select more than one service.</p>
+          <div class="service-check-list">
+            <label class="service-check"><input type="checkbox" name="services" value="Gel Polish (natural nails)"><span>Gel Polish (natural nails)</span></label>
+            <label class="service-check"><input type="checkbox" name="services" value="Soft Gel Extension"><span>Soft Gel Extension</span></label>
+            <label class="service-check"><input type="checkbox" name="services" value="Overlay (BIAB / Hard gel)"><span>Overlay (BIAB / Hard gel)</span></label>
+            <label class="service-check"><input type="checkbox" name="services" value="With Removal"><span>With Removal</span></label>
+            <label class="service-check"><input type="checkbox" name="services" value="Removal only"><span>Removal only</span></label>
+          </div>
+          <label class="form-field service-notes-field"><span>Design inspiration or additional notes (optional)</span><textarea name="notes" rows="3" placeholder="Describe your preferred design, nail length, or attach/send an inspiration photo separately."></textarea></label>
+        </section>
+
+        <section class="form-section-card booking-fee-card">
+          <div class="form-section-heading"><span>05.</span><h2>Booking Fee</h2></div>
+          <p class="booking-fee-amount">₱500.00</p>
+          <p class="form-section-description">The booking fee is non-refundable and is included in your nail service payment.</p>
+          <div class="payment-details-box">
+            <label class="form-field"><span>Choose payment method *</span><select name="paymentMethod" required><option value="">Select payment method</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></label>
+            <label class="form-field"><span>Payment reference number *</span><input type="text" name="reference" placeholder="Enter your payment reference" required><small>Enter the reference number shown in your payment transaction.</small></label>
+            <p class="payment-config-note">Confirm the accepted payment channels and payment details with the salon before publishing this form.</p>
+          </div>
+        </section>
+
+        <label class="booking-consent"><input type="checkbox" name="consent" required><span>I understand that the ₱500 booking fee is included in my nail service payment, is non-refundable, and does not guarantee an appointment until approved by Jona.</span></label>
+        <button class="button button-gold button-full form-submit" type="submit">Submit Booking Request <span>↗</span></button>
+        <p class="form-bottom-note">Your appointment is not confirmed until Jona approves it. This website preview prepares a request for you to copy and send; it does not process payments or notify the salon automatically.</p>
+      </form>
+
+      <section class="request-result-card" id="requestResult" hidden aria-live="polite">
+        <span class="result-check">✓</span>
+        <p class="eyebrow">REQUEST PREPARED</p>
+        <h2>Your appointment request is ready.</h2>
+        <p>Copy the request below and send it to Nails by Jona through the salon's official contact channel. Your appointment remains unconfirmed until Jona approves it.</p>
+        <textarea id="requestText" rows="15" readonly></textarea>
+        <button class="button button-gold button-full" id="copyRequest" type="button">Copy Booking Request <span>↗</span></button>
+        <button class="reset-link" id="editRequest" type="button">Edit booking details</button>
+      </section>
+    </section>
+  </main>
+  <footer class="subpage-footer"><a class="footer-brand-name" href="index.html">Nails by Jona</a><span>BEAUTY AT YOUR FINGERTIPS</span><small>© <span class="year"></span> Nails by Jona. All rights reserved.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
