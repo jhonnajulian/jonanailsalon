@@ -15,11 +15,13 @@ const SALON_CONFIG = {
   paymentMethods: ["GCash", "Maya", "Bank Transfer"]
 };
 
+
 const SOCIAL_LINKS = {
-  facebook: "",
-  instagram: "",
-  tiktok: ""
+  facebook: "https://www.facebook.com/share/18Csk4PyKt/",
+  instagram: "https://www.instagram.com/nailss.byjona/",
+  tiktok: "https://www.tiktok.com/@nailss.byjona"
 };
+
 
 const BOOKING_STORAGE_KEY = "nailsByJonaPreviewReservations";
 
