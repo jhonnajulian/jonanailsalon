@@ -24,6 +24,7 @@ const SOCIAL_LINKS = {
 
 
 const BOOKING_STORAGE_KEY = "nailsByJonaPreviewReservations";
+const BOOKING_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyQ_fXt_3E1IFKMFtH4KC9DDawllKpNOlIoZrcK1Ldp2J69McZ_-HSt9X8M7keVqwHk/exec";
 
 // Shared footer year.
 const currentYear = new Date().getFullYear();
@@ -306,57 +307,116 @@ if (bookingForm) {
   dateSelect.addEventListener("change", () => updateTimeOptions());
   populateDateOptions();
 
-  bookingForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const selectedServices = [...bookingForm.querySelectorAll('input[name="services"]:checked')].map(input => input.value);
-    if (selectedServices.length === 0) {
-      alert("Please select at least one service.");
-      return;
-    }
+  
+bookingForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const formData = new FormData(bookingForm);
-    const date = String(formData.get("date") || "");
-    const time = String(formData.get("time") || "");
-    if (!date || getDateStatus(date) !== "open" || !availableTimes(date).includes(time)) {
-      alert("That date or time is no longer available. Please choose another open slot.");
-      updateTimeOptions();
-      return;
-    }
+  const selectedServices = [
+    ...bookingForm.querySelectorAll('input[name="services"]:checked')
+  ].map(input => input.value);
+
+  if (selectedServices.length === 0) {
+    alert("Please select at least one service.");
+    return;
+  }
+
+  const formData = new FormData(bookingForm);
+  const date = String(formData.get("date") || "");
+  const time = String(formData.get("time") || "");
+
+  if (!date || getDateStatus(date) !== "open" ||
+      !availableTimes(date).includes(time)) {
+    alert("Please choose another available date and time.");
+    updateTimeOptions();
+    return;
+  }
+
+  const submitButton = bookingForm.querySelector('button[type="submit"]');
+  const originalText = submitButton.innerHTML;
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending booking request...";
+
+  const body = new URLSearchParams({
+    name: String(formData.get("name") || "").trim(),
+    email: String(formData.get("email") || "").trim(),
+    phone: String(formData.get("phone") || "").trim(),
+    address: String(formData.get("address") || "").trim(),
+    date: date,
+    time: time,
+    services: selectedServices.join(", "),
+    bookingFee: String(SALON_CONFIG.bookingFee),
+    paymentMethod: String(formData.get("paymentMethod") || ""),
+    paymentReference: String(formData.get("reference") || "").trim(),
+    notes: String(formData.get("notes") || "").trim()
+  });
+
+  try {
+    await fetch(BOOKING_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      body: body.toString()
+    });
 
     const reservations = getReservations();
-    reservations.push({ date, time, status: "pending" });
+    reservations.push({
+      date: date,
+      time: time,
+      status: "pending"
+    });
     saveReservations(reservations);
+
     requestSlot = { date, time };
 
-    const summary = [
+    requestText.value = [
       "NAILS BY JONA — APPOINTMENT REQUEST",
       "",
-      `Full name: ${formData.get("name")}`,
-      `Email address: ${formData.get("email")}`,
-      `Mobile number: ${formData.get("phone")}`,
-      `Complete address: ${formData.get("address")}`,
-      "",
-      `Preferred appointment date: ${formatLongDate(date)}`,
-      `Preferred time slot: ${time}`,
-      `Selected services: ${selectedServices.join(", ")}`,
-      `Design inspiration / notes: ${String(formData.get("notes") || "").trim() || "None provided"}`,
-      "",
-      `Booking fee: ₱${SALON_CONFIG.bookingFee.toFixed(2)}`,
-      "Booking fee policy: Non-refundable and included in the nail service payment.",
-      `Payment method: ${formData.get("paymentMethod")}`,
-      `Payment reference number: ${formData.get("reference")}`,
-      "",
-      "Customer acknowledgement: I understand the booking fee policy and that my appointment is not guaranteed until approved by Jona.",
-      "REQUEST STATUS: PENDING OWNER APPROVAL — NOT YET CONFIRMED.",
-      "",
-      "Note: This request was prepared by the website preview. Please send it to the salon's official contact channel."
+      "Customer: " + formData.get("name"),
+      "Email: " + formData.get("email"),
+      "Phone: " + formData.get("phone"),
+      "Address: " + formData.get("address"),
+      "Date: " + date,
+      "Time: " + time,
+      "Services: " + selectedServices.join(", "),
+      "Booking Fee: PHP 500",
+      "Payment Method: " + formData.get("paymentMethod"),
+      "Payment Reference: " + formData.get("reference"),
+      "Status: PENDING"
     ].join("\n");
 
-    requestText.value = summary;
     bookingForm.hidden = true;
     requestResult.hidden = false;
-    requestResult.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
+
+    const heading = requestResult.querySelector("h2");
+    if (heading) {
+      heading.textContent = "Your booking request was sent.";
+    }
+
+    const description =
+      requestResult.querySelector("p:not(.eyebrow)");
+
+    if (description) {
+      description.textContent =
+        "Please wait for Jona to review and approve your appointment. " +
+        "The salon must verify that your booking appears in its records.";
+    }
+
+    requestResult.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+    alert("Unable to send your booking. Please try again.");
+    console.error(error);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = originalText;
+  }
+});
 
   copyRequestButton.addEventListener("click", async () => {
     const original = copyRequestButton.innerHTML;
