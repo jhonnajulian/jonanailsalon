@@ -13,7 +13,7 @@ const SALON_CONFIG = {
   timeSlots: ["10:00 AM", "1:00 PM", "3:00 PM", "5:00 PM"],
   bookingFee: 500,
   paymentMethods: ["GCash", "Maya", "Bank Transfer"]
-};
+}; 
 
 
 const SOCIAL_LINKS = {
